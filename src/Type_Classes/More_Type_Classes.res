@@ -658,8 +658,8 @@ type id<'a> = 'a
 module IdApplicative: APPLICATIVE with type t<'a> = id<'a> = {
   type t<'a> = id<'a>
   let pure = x => x
-  let map = f => f
-  let apply = f => map(f)
+  let map = (f, x) => f(x)
+  let apply = (f, x) => map(f, x)
 }
 
 // Using IdApplicative for the effect, traverse collapses into map:
@@ -785,7 +785,7 @@ module ComposeApplicative = (F: APPLICATIVE, G: APPLICATIVE): (
 
   let pure = x => F.pure(G.pure(x))
 
-  let map = f => F.map(G.map(f, ...), ...)
+  let map = (f, x) => F.map(G.map(f, ...), x)
 
   let apply = (f, x) => {
     module FU = ApplicativeUtils(F)

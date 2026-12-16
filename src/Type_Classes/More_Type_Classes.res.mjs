@@ -614,12 +614,12 @@ function pure$2(x) {
   return x;
 }
 
-function map$2(f) {
-  return f;
+function map$2(f, x) {
+  return f(x);
 }
 
-function apply$2(f) {
-  return f;
+function apply$2(f, x) {
+  return f(x);
 }
 
 let IdApplicative = {
@@ -631,14 +631,16 @@ let IdApplicative = {
 function traverse$1(f, t) {
   if (typeof t !== "object") {
     return "Leaf";
-  } else {
-    return apply$2(apply$2(map$2(l => (x => (r => ({
-      TAG: "Node",
-      _0: l,
-      _1: x,
-      _2: r
-    }))))(traverse$1(f, t._0)))(f(t._1)))(traverse$1(f, t._2));
   }
+  let l = traverse$1(f, t._0);
+  let x = f(t._1);
+  let r = traverse$1(f, t._2);
+  return {
+    TAG: "Node",
+    _0: l,
+    _1: x,
+    _2: r
+  };
 }
 
 let TreeTraversableId = {
@@ -662,14 +664,16 @@ function TraversableFunctor(MT) {
 function traverse$2(f, t) {
   if (typeof t !== "object") {
     return "Leaf";
-  } else {
-    return apply$2(apply$2(map$2(l => (x => (r => ({
-      TAG: "Node",
-      _0: l,
-      _1: x,
-      _2: r
-    }))))(traverse$2(f, t._0)))(f(t._1)))(traverse$2(f, t._2));
   }
+  let l = traverse$2(f, t._0);
+  let x = f(t._1);
+  let r = traverse$2(f, t._2);
+  return {
+    TAG: "Node",
+    _0: l,
+    _1: x,
+    _2: r
+  };
 }
 
 let TI = {
@@ -739,14 +743,14 @@ function TestTraversableId(MT) {
 }
 
 function traverse$3(f, xs) {
-  if (xs !== 0) {
-    return apply$2(map$2(y => (ys => ({
-      hd: y,
-      tl: ys
-    })))(f(xs.hd)))(traverse$3(f, xs.tl));
-  } else {
+  if (xs === 0) {
     return /* [] */0;
   }
+  let __x = f(xs.hd);
+  return {
+    hd: __x,
+    tl: traverse$3(f, xs.tl)
+  };
 }
 
 let TI$1 = {
@@ -779,7 +783,7 @@ console.log("TTIL.test = ", __x$21);
 function ComposeApplicative(F) {
   return G => {
     let pure = x => F.pure(G.pure(x));
-    let map = f => (extra => F.map(extra => G.map(f, extra), extra));
+    let map = (f, x) => F.map(extra => G.map(f, extra), x);
     let apply = (f, x) => F.apply(F.map(fs => (xs => G.apply(fs, xs)), f), x);
     return {
       map: map,
@@ -792,7 +796,7 @@ function ComposeApplicative(F) {
 function TestTraversableCompose(T2) {
   return F => (G => (MT => {
     let pure = x => F.pure(G.pure(x));
-    let map = f => (extra => F.map(extra => G.map(f, extra), extra));
+    let map = (f, x) => F.map(extra => G.map(f, extra), x);
     let apply = (f, x) => {
       let map = F.map;
       let apply$1 = F.apply;
@@ -829,8 +833,8 @@ function pure$3(x) {
   };
 }
 
-function map$5(f) {
-  return extra => Stdlib_List.map(extra, extra => map$1(f, extra));
+function map$5(f, x) {
+  return Stdlib_List.map(x, extra => map$1(f, extra));
 }
 
 function apply$3(f, x) {
