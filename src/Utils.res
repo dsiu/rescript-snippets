@@ -103,12 +103,11 @@ module Printable = {
 external parseInt: (~x: string, ~base: int) => int = "parseInt"
 let base2 = Int.toString(_, ~radix=2)
 
-let compose = (f, g) => StdlibFp.Function.compose(f, g, ...)
+let andThen = StdlibFp.Function.andThen
 
-let intFromStringExn = compose(
+let intFromStringExn = andThen(
   String.trim,
-  compose(Int.fromString(~radix=10, ...), Option.getUnsafe, ...),
-  ...
+  andThen(Int.fromString(~radix=10, ...), Option.getUnsafe),
 )
 
 let add = (x, y) => x + y

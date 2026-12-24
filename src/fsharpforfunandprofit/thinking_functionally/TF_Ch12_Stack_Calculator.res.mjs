@@ -219,39 +219,27 @@ show2(binary(float_add, push(show2(binary(float_add, push(push(empty, 1.0), 2.0)
 
 show2(binary(float_div, push(show2(binary(float_mul, push(show2(binary(float_add, push(push(empty, 1.0), 2.0)), "1+2"), 3.0)), "*3"), 2.0)), "/2");
 
-function one_two_add(extra) {
-  return Stdlib__Function.compose(extra => Stdlib__Function.compose(one, two, extra), add, extra);
-}
+let one_two_add = Stdlib__Function.andThen(Stdlib__Function.andThen(one, two), add);
 
-function one_two_sub(extra) {
-  return Stdlib__Function.compose(extra => Stdlib__Function.compose(one, two, extra), sub, extra);
-}
+let one_two_sub = Stdlib__Function.andThen(Stdlib__Function.andThen(one, two), sub);
 
 show2(one_two_add(empty), "one_two_add");
 
 show2(one_two_sub(empty), "one_two_sub");
 
-function square$1(extra) {
-  return Stdlib__Function.compose(dup, mul, extra);
-}
+let square$1 = Stdlib__Function.andThen(dup, mul);
 
 show2(square$1(push(empty, 2.0)), "square");
 
-function cube(extra) {
-  return Stdlib__Function.compose(extra => Stdlib__Function.compose(extra => Stdlib__Function.compose(dup, dup, extra), mul, extra), mul, extra);
-}
+let cube = Stdlib__Function.andThen(Stdlib__Function.andThen(Stdlib__Function.andThen(dup, dup), mul), mul);
 
 show2(cube(push(empty, 3.0)), "cube");
 
-function sum_numbers_upto(extra) {
-  return Stdlib__Function.compose(extra => Stdlib__Function.compose4(dup, one, add, mul, extra), extra => Stdlib__Function.compose(two, div, extra), extra);
-}
+let sum_numbers_upto = Stdlib__Function.andThen(Stdlib__Function.andThen4(dup, one, add, mul), Stdlib__Function.andThen(two, div));
 
 show2(sum_numbers_upto(square$1(push(empty, 3.0))), "sum up to 9");
 
-function composed_square(extra) {
-  return Stdlib__Function.compose(dup, mul, extra);
-}
+let composed_square = Stdlib__Function.andThen(dup, mul);
 
 let stackWith2$2 = push(empty, 2.0);
 
@@ -277,11 +265,11 @@ let square2;
 
 let start = empty;
 
-let compose = Stdlib__Function.compose;
+let andThen = Stdlib__Function.andThen;
 
-let compose3 = Stdlib__Function.compose3;
+let andThen3 = Stdlib__Function.andThen3;
 
-let compose4 = Stdlib__Function.compose4;
+let andThen4 = Stdlib__Function.andThen4;
 
 export {
   newStack,
@@ -328,13 +316,13 @@ export {
   swap,
   drop,
   start,
+  andThen,
   one_two_add,
   one_two_sub,
   square$1 as square,
   cube,
-  compose,
-  compose3,
-  compose4,
+  andThen3,
+  andThen4,
   sum_numbers_upto,
   composed_square,
   stackWith2$2 as stackWith2,
