@@ -220,11 +220,11 @@ show2(binary(float_add, push(show2(binary(float_add, push(push(empty, 1.0), 2.0)
 show2(binary(float_div, push(show2(binary(float_mul, push(show2(binary(float_add, push(push(empty, 1.0), 2.0)), "1+2"), 3.0)), "*3"), 2.0)), "/2");
 
 function one_two_add(extra) {
-  return Stdlib__Function.compose(extra => Stdlib__Function.compose(one, two, extra), add, extra);
+  return Stdlib__Function.andThen(extra => Stdlib__Function.andThen(one, two)(extra), add)(extra);
 }
 
 function one_two_sub(extra) {
-  return Stdlib__Function.compose(extra => Stdlib__Function.compose(one, two, extra), sub, extra);
+  return Stdlib__Function.andThen(extra => Stdlib__Function.andThen(one, two)(extra), sub)(extra);
 }
 
 show2(one_two_add(empty), "one_two_add");
@@ -232,25 +232,37 @@ show2(one_two_add(empty), "one_two_add");
 show2(one_two_sub(empty), "one_two_sub");
 
 function square$1(extra) {
-  return Stdlib__Function.compose(dup, mul, extra);
+  return Stdlib__Function.andThen(dup, mul)(extra);
 }
 
 show2(square$1(push(empty, 2.0)), "square");
 
 function cube(extra) {
-  return Stdlib__Function.compose(extra => Stdlib__Function.compose(extra => Stdlib__Function.compose(dup, dup, extra), mul, extra), mul, extra);
+  return Stdlib__Function.andThen(extra => Stdlib__Function.andThen(extra => Stdlib__Function.andThen(dup, dup)(extra), mul)(extra), mul)(extra);
 }
 
 show2(cube(push(empty, 3.0)), "cube");
 
+function compose(f, g, x) {
+  return Stdlib__Function.andThen(f, g)(x);
+}
+
+function compose3(f, g, h, x) {
+  return Stdlib__Function.andThen3(f, g, h)(x);
+}
+
+function compose4(f, g, h, i, x) {
+  return Stdlib__Function.andThen4(f, g, h, i)(x);
+}
+
 function sum_numbers_upto(extra) {
-  return Stdlib__Function.compose(extra => Stdlib__Function.compose4(dup, one, add, mul, extra), extra => Stdlib__Function.compose(two, div, extra), extra);
+  return Stdlib__Function.andThen(extra => compose4(dup, one, add, mul, extra), extra => Stdlib__Function.andThen(two, div)(extra))(extra);
 }
 
 show2(sum_numbers_upto(square$1(push(empty, 3.0))), "sum up to 9");
 
 function composed_square(extra) {
-  return Stdlib__Function.compose(dup, mul, extra);
+  return Stdlib__Function.andThen(dup, mul)(extra);
 }
 
 let stackWith2$2 = push(empty, 2.0);
@@ -276,12 +288,6 @@ let neg3;
 let square2;
 
 let start = empty;
-
-let compose = Stdlib__Function.compose;
-
-let compose3 = Stdlib__Function.compose3;
-
-let compose4 = Stdlib__Function.compose4;
 
 export {
   newStack,

@@ -11,6 +11,10 @@ function log2(prim0, prim1) {
   console.log(prim0, prim1);
 }
 
+function compose(f, g, x) {
+  return Stdlib__Function.andThen(f, g)(x);
+}
+
 function f(x) {
   return x + 2.0;
 }
@@ -68,11 +72,11 @@ let prim0$2 = bind(g$p, [
 
 console.log(prim0$2, "bind(g',f'(1.0)) = ");
 
-let prim0$3 = Stdlib__Function.compose(g$p, __x => bind(f$p, __x), 1.0);
+let prim0$3 = Stdlib__Function.andThen(g$p, __x => bind(f$p, __x))(1.0);
 
 console.log(prim0$3, "compose(g', bind(f'))(1.0) = ");
 
-let prim0$4 = Stdlib__Function.compose(f$p, __x => bind(g$p, __x), 1.0);
+let prim0$4 = Stdlib__Function.andThen(f$p, __x => bind(g$p, __x))(1.0);
 
 console.log(prim0$4, "compose(g', bind(f'))(1.0) = ");
 
@@ -91,7 +95,7 @@ function lift(f, x) {
 }
 
 function lift$p(__x) {
-  return Stdlib__Function.compose(f, unit, __x);
+  return Stdlib__Function.andThen(f, unit)(__x);
 }
 
 function liftThenCompose(x) {
@@ -106,7 +110,7 @@ function liftThenCompose(x) {
 
 function composeLifted(extra) {
   return [
-    Stdlib__Function.compose(g, f, extra),
+    Stdlib__Function.andThen(g, f)(extra),
     ""
   ];
 }
@@ -164,8 +168,6 @@ function unitComplex(x) {
 let prim0$7 = Stdlib__List.toArray(bindComplex(sqrt$p, cbrt$p(2.0)));
 
 console.log(prim0$7, "ddd");
-
-let compose = Stdlib__Function.compose;
 
 export {
   log,

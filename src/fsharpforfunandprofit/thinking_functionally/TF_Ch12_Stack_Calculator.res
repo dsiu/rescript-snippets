@@ -165,7 +165,7 @@ start->one->two->add->show2("1+2")->three->mul->show2("*3")->two->div->show2("/2
 
 // using composing instead of piping
 open StdlibFp
-let compose = Function.compose
+let compose = (f, g, x) => Function.andThen(f, g)(x)
 //let one_two_add = one->(@res.partial compose(two))->(compose(add, ...))
 let one_two_add = one->compose(two,...)->(compose(add, ...))
 //let one_two_sub = one->(@res.partial compose(two))->(compose(sub, ...))
@@ -181,9 +181,9 @@ start->two->square->show2("square")->ignore
 let cube = dup->compose(dup,...)->( compose(mul,...))->(compose(mul, ...))
 start->three->cube->show2("cube")->ignore
 
-let compose = Function.compose
-let compose3 = Function.compose3
-let compose4 = Function.compose4
+let compose = (f, g, x) => Function.andThen(f, g)(x)
+let compose3 = (f, g, h, x) => Function.andThen3(f, g, h)(x)
+let compose4 = (f, g, h, i, x) => Function.andThen4(f, g, h, i)(x)
 let sum_numbers_upto = compose(compose4(dup, one, add, mul, ...), compose(two, div, ...), ...)
 start->three->square->sum_numbers_upto->show2("sum up to 9")->ignore
 

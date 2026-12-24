@@ -103,7 +103,7 @@ module Printable = {
 external parseInt: (~x: string, ~base: int) => int = "parseInt"
 let base2 = Int.toString(_, ~radix=2)
 
-let compose = (f, g) => StdlibFp.Function.compose(f, g, ...)
+let compose = (f, g, x) => StdlibFp.Function.andThen(f, g)(x)
 
 let intFromStringExn = compose(
   String.trim,

@@ -168,28 +168,12 @@ function base2(__x) {
   return __x.toString(2);
 }
 
-function compose(f, g) {
-  return extra => Stdlib__Function.compose(f, g, extra);
-}
-
-function f(prim) {
-  return prim.trim();
-}
-
-function f$1(none) {
-  return Stdlib_Int.fromString(none, 10);
-}
-
-function g(prim) {
-  return prim;
-}
-
-function g$1(extra) {
-  return Stdlib__Function.compose(f$1, g, extra);
+function compose(f, g, x) {
+  return Stdlib__Function.andThen(f, g)(x);
 }
 
 function intFromStringExn(extra) {
-  return Stdlib__Function.compose(f, g$1, extra);
+  return Stdlib__Function.andThen(prim => prim.trim(), extra => Stdlib__Function.andThen(none => Stdlib_Int.fromString(none, 10), prim => prim)(extra))(extra);
 }
 
 function add(x, y) {

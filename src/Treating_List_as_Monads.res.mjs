@@ -36,7 +36,7 @@ let prim = Stdlib__Array.liftM2(pair, keyboards, drives);
 console.log(prim);
 
 function solve(b, keyboards, drives) {
-  return Stdlib__Option.fromMaybe(Stdlib__Option.arrayToMayBe(Belt_SortArray.stableSortBy(Stdlib__Array.liftM2((prim0, prim1) => prim0 + prim1 | 0, keyboards, drives).filter(__x => Primitive_object.lessequal(__x, b)), (extra, extra$1) => Stdlib__Function.flip(Primitive_int.compare, extra, extra$1))), -1);
+  return Stdlib__Option.fromMaybe(Stdlib__Option.arrayToMayBe(Belt_SortArray.stableSortBy(Stdlib__Array.liftM2((prim0, prim1) => prim0 + prim1 | 0, keyboards, drives).filter(__x => Primitive_object.lessequal(__x, b)), Stdlib__Function.flip(Primitive_int.compare))), -1);
 }
 
 let prim$1 = solve(10, keyboards, drives);
