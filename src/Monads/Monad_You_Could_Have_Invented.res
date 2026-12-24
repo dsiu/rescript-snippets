@@ -4,7 +4,7 @@
 open StdlibFp
 let log = Js.log
 let log2 = Js.log2
-let andThen = Function.andThen
+let compose = (f, g, x) => Function.andThen(f, g)(x)
 
 let f: float => float = x => x +. 2.0
 let g: float => float = x => x *. 3.0
@@ -42,8 +42,8 @@ let bind: bind_ = (f, (gx, gs)) => {
 bind(f', g'(1.0))->log2("bind(f',g'(1.0)) = ")
 bind(g', f'(1.0))->log2("bind(g',f'(1.0)) = ")
 
-andThen(g', bind(f', _))(1.0)->log2("andThen(g', bind(f'))(1.0) = ")
-andThen(f', bind(g', _))(1.0)->log2("andThen(f', bind(g'))(1.0) = ")
+compose(g', bind(f', _), 1.0)->log2("compose(g', bind(f'))(1.0) = ")
+compose(f', bind(g', _), 1.0)->log2("compose(g', bind(f'))(1.0) = ")
 
 // Given a pair of debuggable functions, f' and g', we can now compose them together to make a new
 // debuggable function bind f' . g'. Write this composition as f'*g'. Even though the output of g'
@@ -64,11 +64,11 @@ let lift = (f, x) => (f(x), "")
 // or more simply, lift f = unit . f. The lifted version does much the same as the original function
 // and, quite reasonably, it produces the empty string as a side effect.
 
-let lift' = f->StdlibFp.Function.andThen(unit)
+let lift' = compose(f, unit, _)
 
 // Show that lift f * lift g = lift (f.g)
 let liftThenCompose = x => bind(lift(f, ...), (lift(g, ...))(x))
-let composeLifted = lift(g->StdlibFp.Function.andThen(f), ...)
+let composeLifted = lift(compose(g, f, ...), ...)
 
 liftThenCompose(13.0)->log2("liftThenCompose(13.0) = ")
 composeLifted(13.0)->log2("composeLifted(13.0) = ")

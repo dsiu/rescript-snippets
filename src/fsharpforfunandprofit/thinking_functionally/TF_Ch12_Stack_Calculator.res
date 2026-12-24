@@ -165,32 +165,33 @@ start->one->two->add->show2("1+2")->three->mul->show2("*3")->two->div->show2("/2
 
 // using composing instead of piping
 open StdlibFp
-let andThen = Function.andThen
+let compose = (f, g, x) => Function.andThen(f, g)(x)
 //let one_two_add = one->(@res.partial compose(two))->(compose(add, ...))
-let one_two_add = one->andThen(two)->andThen(add)
+let one_two_add = one->compose(two,...)->(compose(add, ...))
 //let one_two_sub = one->(@res.partial compose(two))->(compose(sub, ...))
-let one_two_sub = one->andThen(two)->andThen(sub)
+let one_two_sub = one->compose(two,...)->(compose(sub, ...))
 
 start->one_two_add->show2("one_two_add")->ignore
 start->one_two_sub->show2("one_two_sub")->ignore
 
-let square = dup->andThen(mul)
+let square = dup->(compose(mul, ...))
 start->two->square->show2("square")->ignore
 
 //let cube = dup->(@res.partial compose(dup))->(@res.partial compose(mul))->(compose(mul, ...))
-let cube = dup->andThen(dup)->andThen(mul)->andThen(mul)
+let cube = dup->compose(dup,...)->( compose(mul,...))->(compose(mul, ...))
 start->three->cube->show2("cube")->ignore
 
-let andThen3 = Function.andThen3
-let andThen4 = Function.andThen4
-let sum_numbers_upto = andThen4(dup, one, add, mul)->andThen(two->andThen(div))
+let compose = (f, g, x) => Function.andThen(f, g)(x)
+let compose3 = (f, g, h, x) => Function.andThen3(f, g, h)(x)
+let compose4 = (f, g, h, i, x) => Function.andThen4(f, g, h, i)(x)
+let sum_numbers_upto = compose(compose4(dup, one, add, mul, ...), compose(two, div, ...), ...)
 start->three->square->sum_numbers_upto->show2("sum up to 9")->ignore
 
 // pipes vs composition
 // The difference is that piping is, in a sense, a “realtime transformation” operation. When you use piping you are actually doing the operations right now, passing a particular stack around.
 // On the other hand, composition is a kind of “plan” for what you want to do, building an overall function from a set of parts, but not actually running it yet.
 
-let composed_square = dup->andThen(mul)
+let composed_square = dup->(compose(mul, ...))
 // I cannot do the equivalent with the piping approach.
 // let piped_square = dup->mul
 

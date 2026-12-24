@@ -168,7 +168,13 @@ function base2(__x) {
   return __x.toString(2);
 }
 
-let intFromStringExn = Stdlib__Function.andThen(Stdlib__Function.andThen(prim => prim.trim(), none => Stdlib_Int.fromString(none, 10)), prim => prim);
+function compose(f, g, x) {
+  return Stdlib__Function.andThen(f, g)(x);
+}
+
+function intFromStringExn(extra) {
+  return Stdlib__Function.andThen(prim => prim.trim(), extra => Stdlib__Function.andThen(none => Stdlib_Int.fromString(none, 10), prim => prim)(extra))(extra);
+}
 
 function add(x, y) {
   return x + y | 0;
@@ -355,12 +361,10 @@ function mutableMapStringUpdate(h, k, f) {
   return h;
 }
 
-let andThen = Stdlib__Function.andThen;
-
 export {
   Printable,
   base2,
-  andThen,
+  compose,
   intFromStringExn,
   add,
   sub,
