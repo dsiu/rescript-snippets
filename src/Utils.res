@@ -105,10 +105,8 @@ let base2 = Int.toString(_, ~radix=2)
 
 let andThen = StdlibFp.Function.andThen
 
-let intFromStringExn = andThen(
-  String.trim,
-  andThen(Int.fromString(~radix=10, ...), Option.getUnsafe),
-)
+let intFromStringExn =
+  String.trim->andThen(Int.fromString(~radix=10, ...))->andThen(Option.getUnsafe)
 
 let add = (x, y) => x + y
 let sub = (x, y) => x - y

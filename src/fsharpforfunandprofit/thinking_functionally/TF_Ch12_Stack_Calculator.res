@@ -183,7 +183,7 @@ start->three->cube->show2("cube")->ignore
 
 let andThen3 = Function.andThen3
 let andThen4 = Function.andThen4
-let sum_numbers_upto = andThen(andThen4(dup, one, add, mul), andThen(two, div))
+let sum_numbers_upto = dup->andThen4(one, add, mul)->andThen(two->andThen(div))
 start->three->square->sum_numbers_upto->show2("sum up to 9")->ignore
 
 // pipes vs composition

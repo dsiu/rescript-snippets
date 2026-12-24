@@ -64,11 +64,11 @@ let lift = (f, x) => (f(x), "")
 // or more simply, lift f = unit . f. The lifted version does much the same as the original function
 // and, quite reasonably, it produces the empty string as a side effect.
 
-let lift' = StdlibFp.Function.andThen(f, unit)
+let lift' = f->StdlibFp.Function.andThen(unit)
 
 // Show that lift f * lift g = lift (f.g)
 let liftThenCompose = x => bind(lift(f, ...), (lift(g, ...))(x))
-let composeLifted = lift(StdlibFp.Function.andThen(g, f), ...)
+let composeLifted = lift(g->StdlibFp.Function.andThen(f), ...)
 
 liftThenCompose(13.0)->log2("liftThenCompose(13.0) = ")
 composeLifted(13.0)->log2("composeLifted(13.0) = ")

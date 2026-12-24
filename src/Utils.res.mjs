@@ -168,7 +168,7 @@ function base2(__x) {
   return __x.toString(2);
 }
 
-let intFromStringExn = Stdlib__Function.andThen(prim => prim.trim(), Stdlib__Function.andThen(none => Stdlib_Int.fromString(none, 10), prim => prim));
+let intFromStringExn = Stdlib__Function.andThen(Stdlib__Function.andThen(prim => prim.trim(), none => Stdlib_Int.fromString(none, 10)), prim => prim);
 
 function add(x, y) {
   return x + y | 0;
